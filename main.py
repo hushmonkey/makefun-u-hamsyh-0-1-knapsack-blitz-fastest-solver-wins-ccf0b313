@@ -91,13 +91,17 @@ def solve_bytes(data):
         W = nums[idx + 1]
         idx += 2
         items = []
+        free = 0
         for _ in range(n):
             w = nums[idx]
             v = nums[idx + 1]
             idx += 2
-            if v > 0 and w <= W:
+            if w == 0:
+                if v > 0:
+                    free += v
+            elif v > 0 and w <= W:
                 items.append((w, v))
-        out.append(str(solve_one(items, W)))
+        out.append(str(free + solve_one(items, W)))
     return ("\n".join(out) + ("\n" if out else "")).encode()
 
 
