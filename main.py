@@ -56,6 +56,7 @@ def mitm(items, W):
 
 
 def dp_cap(items, W):
+    # ponytail: list-slice map/max in C loops; add list-comp loop only if profile says so
     dp = [0] * (W + 1)
     for w, v in items:
         add = v.__add__
